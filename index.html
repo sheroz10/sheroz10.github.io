@@ -1,313 +1,158 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en" data-time="day" data-season="winter">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sheroz Shakir | Cloud DevOps Engineer</title>
-  <meta name="description" content="Sheroz Shakir, Cloud DevOps Engineer. A single-page portfolio with an interactive terminal and a detailed recruiter-friendly view. CI/CD, Kubernetes, GitOps and cloud infrastructure. Based in South Asia.">
-  <meta name="author" content="Sheroz Shakir">
-  <meta name="theme-color" content="#0f0f0f">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Sheroz Shakir | Cloud DevOps Engineer">
-  <meta property="og:description" content="Interactive terminal portfolio: CI/CD, Kubernetes, GitOps and cloud infrastructure, with a Python and Laravel background.">
-  <meta property="og:image" content="assets/og-image.png">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/inter-var.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/jetbrains-mono-var.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script>
-    (function () {
-      var h = location.hash.replace('#', '');
-      var v = (h === 'detail' || h === 'classic') ? h : 'terminal';
-      try { var s = sessionStorage.getItem('view'); if (!h && (s === 'detail' || s === 'classic')) v = s; } catch (e) {}
-      document.documentElement.setAttribute('data-view', v);
-      if (v === 'classic') document.documentElement.setAttribute('data-classic', '1');
-    })();
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sheroz Shakir",
-    "jobTitle": "Cloud DevOps Engineer",
-    "email": "mailto:sherozshakir786@gmail.com",
-    "url": "https://sheroz10.github.io/",
-    "sameAs": ["https://github.com/sheroz10", "https://linkedin.com/in/sheroz-shakir003"],
-    "knowsAbout": ["DevOps", "CI/CD", "Kubernetes", "GitOps", "Argo CD", "TeamCity", "Terraform", "Docker", "Google Cloud", "Python", "FastAPI", "Laravel"]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheroz Shakir · Cloud DevOps Engineer</title>
+<meta name="description" content="Sheroz Shakir, Cloud DevOps Engineer. CI/CD pipelines, Kubernetes platforms, GitOps and automation. Based in South Asia.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fff4dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f2a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheroz Shakir · Cloud DevOps Engineer">
+<meta property="og:description" content="Sheroz Shakir, Cloud DevOps Engineer. CI/CD pipelines, Kubernetes platforms, GitOps and automation. Based in South Asia.">
+<meta property="og:image" content="https://sheroz10.github.io/assets/og-image.png">
+<script>
+(function () {
+  var d = document.documentElement, saved = {};
+  try { saved = JSON.parse(localStorage.getItem('ss-theme') || '{}') || {}; } catch (e) {}
+  var now = new Date(), h = now.getHours(), m = now.getMonth() + 1;
+  d.dataset.time = saved.time || (h >= 6 && h < 18 ? 'day' : 'night');
+  d.dataset.season = saved.season || (m >= 10 || m <= 2 ? 'winter' : m <= 4 ? 'spring' : m <= 6 ? 'summer' : 'monsoon');
+  d.dataset.js = 'on';
+})();
+</script>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Floating tech icons -->
-  <div class="bg-icons" aria-hidden="true" id="bg-icons"></div>
-
-  <!-- ============ TERMINAL VIEW ============ -->
-  <div class="view view-terminal" id="view-terminal">
-    <div class="term-stage" id="term-stage">
-      <div class="term-intro" id="term-intro">
-        <h1 class="term-name">Sheroz Shakir</h1>
-        <div class="term-role">Cloud DevOps Engineer · Based in South Asia</div>
-        <div class="term-hint">Type commands below to explore. Start with <span class="amber">help</span>.</div>
-      </div>
-      <div class="pill-row" id="pill-row">
-        <button class="pill-btn" type="button" data-action="detail">Prefer a scrollable page? Open the detailed view</button>
-      </div>
-
-      <section class="terminal" id="terminal" aria-label="Interactive terminal">
-        <div class="terminal-header">
-          <div class="lights">
-            <button class="light light-close" type="button" aria-label="Close terminal" title="Close terminal" data-action="close"><span>×</span></button>
-            <button class="light light-min" type="button" aria-label="Minimise" title="Minimise" data-action="minimise"><span>−</span></button>
-            <button class="light light-max" type="button" aria-label="Maximise" title="Maximise" data-action="maximise"><span>+</span></button>
-          </div>
-          <div class="tabs" id="tabs" role="tablist" aria-label="Terminal tabs"></div>
-          <button class="tab-new" id="tab-new" type="button" title="New tab" aria-label="New tab">+</button>
-        </div>
-        <div class="terminal-body" id="terminal-body"></div>
-      </section>
-
-      <div class="classic-link-row" id="classic-link-row">
-        <button class="link-btn" type="button" data-action="classic">Open classic resume view</button>
-      </div>
-    </div>
-
-    <!-- Minimised state -->
-    <div class="term-stage minimised-stage" id="minimised-stage" hidden>
-      <div class="term-intro">
-        <h1 class="term-name">Sheroz Shakir</h1>
-        <div class="term-role">Cloud DevOps Engineer · Based in South Asia</div>
-        <div class="term-hint">Type commands below to explore. Start with <span class="amber">help</span>.</div>
-        <div class="pill-row">
-          <button class="pill-btn" type="button" data-action="detail">Prefer a scrollable page? Open the detailed view</button>
-        </div>
-      </div>
-    </div>
-    <button class="dock" id="dock" type="button" hidden aria-label="Restore terminal"><span class="dock-dot"></span>sheroz@portfolio <span class="dock-muted">bash</span></button>
-  </div>
-
-  <!-- ============ DETAILED (RECRUITER) VIEW ============ -->
-  <main class="view view-detail" id="view-detail">
-    <div class="detail-wrap" id="main">
-      <!-- Hero row -->
-      <div class="grid-2 hero-row">
-        <div class="hero-left">
-          <p class="eyebrow">Cloud DevOps Engineer</p>
-          <h1 class="detail-name">Sheroz Shakir</h1>
-          <p class="detail-tagline">CI/CD, Kubernetes and GitOps for production systems</p>
-          <p class="detail-bio">I build and run reliable delivery pipelines, Kubernetes platforms and GitOps workflows, and I write the backend services that ship through them. About 2 years of DevOps experience in a payments fintech, backed by a Python and Laravel development background.</p>
-          <div class="chips" id="hero-chips"></div>
-          <div class="btn-row">
-            <a class="btn btn-amber" href="mailto:sherozshakir786@gmail.com">Contact</a>
-            <a class="btn btn-outline" href="https://github.com/sheroz10" rel="noopener">GitHub</a>
-            <a class="btn btn-outline" href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">LinkedIn</a>
-            <a class="btn btn-amber-outline" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV</a>
-          </div>
-          <button class="link-btn" type="button" data-action="terminal">Prefer the terminal view? Open the interactive CLI.</button>
-        </div>
-        <div class="hero-right">
-          <div class="card impact-card" id="impact-card">
-            <p class="card-label">Selected impact</p>
-            <div class="impact-grid" id="impact-grid"></div>
-            <div class="impact-overlay" id="impact-overlay" hidden></div>
-          </div>
-          <div class="card">
-            <p class="card-label">Core stack</p>
-            <p class="card-sub">The technologies I work with most often.</p>
-            <div class="chips chips-sm" id="core-stack"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- About + core skills -->
-      <div class="grid-2">
-        <div class="card card-scroll">
-          <p class="card-label">About</p>
-          <div class="scroll-area">
-            <p>I'm a DevOps engineer with about 2 years at <strong>i2c Inc.</strong>, a payments-processing fintech, where I run CI/CD, Kubernetes and GitOps for production-grade systems across Dev, QA, UAT, Staging, Performance and Production.</p>
-            <p>I own a self-hosted TeamCity platform with 1000+ pipelines and a central Argo CD, build and troubleshoot Docker containers, and harden infrastructure in a regulated environment. Before moving into DevOps I built backends with Python (FastAPI, Flask) and Laravel, which makes it easy for me to work closely with developers and understand what they need from a platform.</p>
-            <p>I'm <strong>based in South Asia</strong> and <strong>available for remote freelance work</strong>: CI/CD setup, Kubernetes and GitOps, cloud infrastructure as code, containerisation, monitoring, and full stack or backend web applications.</p>
-          </div>
-        </div>
-        <div class="card card-scroll">
-          <p class="card-label">Core skills</p>
-          <div class="scroll-area skill-groups" id="skill-groups"></div>
-        </div>
-      </div>
-
-      <!-- Intro video -->
-      <div class="card video-card" id="intro">
-        <p class="card-label">Intro video</p>
-        <p class="card-sub">Under a minute on what I do, key highlights and selected projects.</p>
-        <figure class="video-figure">
-          <video controls preload="metadata" playsinline poster="assets/intro-poster.jpg" width="1920" height="1080">
-            <source src="intro.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="intro.mp4">Download the intro video</a>.
-          </video>
-        </figure>
-      </div>
-
-      <!-- Strengths + focus -->
-      <div class="grid-2">
-        <div class="card">
-          <p class="card-label">Engineering strengths</p>
-          <ul class="dot-list" id="strengths"></ul>
-        </div>
-        <div class="card">
-          <p class="card-label">Platform &amp; architecture work</p>
-          <ul class="dot-list" id="architecture"></ul>
-        </div>
-      </div>
-
-      <!-- Projects -->
-      <div>
-        <h2 class="section-title">Featured projects</h2>
-        <p class="section-sub">DevOps, cloud and full stack projects. Where the code is public, the card links to its GitHub repository.</p>
-        <div class="project-grid" id="project-grid"></div>
-        <p class="more-repos">More repositories: <a href="https://github.com/sheroz10?tab=repositories" rel="noopener">github.com/sheroz10</a></p>
-      </div>
-
-      <!-- Experience + contact/status -->
-      <div class="grid-2 items-start">
-        <div>
-          <h2 class="section-title">Experience snapshot</h2>
-          <div class="exp-list" id="exp-list"></div>
-        </div>
-        <div class="side-stack">
-          <div>
-            <h2 class="section-title">Education &amp; certification</h2>
-            <div class="card edu-card">
-              <div>
-                <p class="edu-title">Bachelor in Computer Science</p>
-                <p class="edu-org">Punjab University College of Information Technology (PUCIT)</p>
-                <p class="edu-meta">Sep 2021 – May 2025 · CGPA 3.37/4.00</p>
-              </div>
-              <div>
-                <p class="edu-title">Google Cloud Certified</p>
-                <p class="edu-org">Associate Cloud Engineer</p>
-                <p class="edu-meta">Google Cloud</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h2 class="section-title">Contact</h2>
-            <div class="card">
-              <p class="contact-lead">Available for remote freelance work in DevOps, cloud infrastructure and full stack development. Send me a short note about your project and I'll get back to you.</p>
-              <div class="btn-row">
-                <a class="btn btn-amber btn-sm" href="mailto:sherozshakir786@gmail.com">Email</a>
-                <a class="btn btn-outline btn-sm" href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">LinkedIn</a>
-                <a class="btn btn-outline btn-sm" href="https://github.com/sheroz10" rel="noopener">GitHub</a>
-                <a class="btn btn-amber-outline btn-sm" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV (PDF)</a>
-              </div>
-              <p class="contact-email"><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></p>
-            </div>
-          </div>
-          <div class="card status-card">
-            <p class="card-label">System status</p>
-            <div class="status-lines">
-              <div class="status-line"><span class="ping"><span></span><span></span></span><span class="st-key">availability:</span> <span class="st-val">open to freelance projects</span></div>
-              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">experience</span> <span class="st-val">~2 years in DevOps</span></div>
-              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">region</span> <span class="st-val">Based in South Asia · Remote</span></div>
-              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">contact</span> <span class="st-val">email</span></div>
-            </div>
-            <p class="status-foot"><span class="ok">●</span> All systems operational</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="detail-foot">
-        <button class="link-btn" type="button" data-action="classic">Open classic resume view</button>
-        <p class="copyright">© <span class="year">2026</span> Sheroz Shakir · Cloud DevOps Engineer</p>
-      </div>
-    </div>
-  </main>
-
-  <!-- ============ CLASSIC RESUME VIEW ============ -->
-  <div class="view view-classic" id="view-classic" role="dialog" aria-modal="true" aria-label="Classic resume view">
-    <nav class="classic-nav" aria-label="Classic view sections">
-      <div class="classic-nav-inner">
-        <button class="classic-back" type="button" data-action="classic-back">← Back</button>
-        <button class="classic-tab is-active" type="button" data-target="c-about">about</button>
-        <button class="classic-tab" type="button" data-target="c-work">work</button>
-        <button class="classic-tab" type="button" data-target="c-projects">projects</button>
-        <button class="classic-tab" type="button" data-target="c-contact">contact</button>
-      </div>
-    </nav>
-
-    <section class="classic-section classic-about" id="c-about">
-      <div class="classic-inner">
-        <p class="eyebrow">Cloud DevOps Engineer</p>
-        <h1 class="classic-name">Sheroz Shakir</h1>
-        <p class="classic-tagline">CI/CD, Kubernetes and GitOps for production systems</p>
-        <p class="classic-bio">I build and run reliable delivery pipelines, Kubernetes platforms and GitOps workflows, and I write the backend services that ship through them. About 2 years of DevOps experience in a payments fintech, backed by a Python and Laravel development background.</p>
-        <div class="value-grid" id="value-grid"></div>
-        <div class="chips chips-rect" id="classic-chips"></div>
-      </div>
-    </section>
-
-    <section class="classic-section" id="c-intro">
-      <div class="classic-inner">
-        <h2 class="classic-h2">Intro video</h2>
-        <figure class="video-figure">
-          <video controls preload="metadata" playsinline poster="assets/intro-poster.jpg" width="1920" height="1080">
-            <source src="intro.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="intro.mp4">Download the intro video</a>.
-          </video>
-        </figure>
-      </div>
-    </section>
-
-    <section class="classic-section" id="c-work">
-      <div class="classic-inner">
-        <h2 class="classic-h2">Experience</h2>
-        <div class="classic-exp" id="classic-exp"></div>
-      </div>
-    </section>
-
-    <section class="classic-section" id="c-projects">
-      <div class="classic-inner">
-        <h2 class="classic-h2">Projects</h2>
-        <div class="classic-projects" id="classic-projects"></div>
-      </div>
-    </section>
-
-    <section class="classic-section" id="c-education">
-      <div class="classic-inner">
-        <h2 class="classic-h2">Education &amp; certification</h2>
-        <div class="classic-edu">
-          <article class="classic-card">
-            <p class="edu-title">Bachelor in Computer Science</p>
-            <p class="edu-org">Punjab University College of Information Technology (PUCIT)</p>
-            <p class="edu-meta">Sep 2021 – May 2025 · CGPA 3.37/4.00</p>
-          </article>
-          <article class="classic-card">
-            <p class="edu-title">Google Cloud Certified</p>
-            <p class="edu-org">Associate Cloud Engineer</p>
-            <p class="edu-meta">Google Cloud</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="classic-section classic-contact" id="c-contact">
-      <div class="classic-inner">
-        <h2 class="classic-h2">Contact</h2>
-        <div class="contact-grid">
-          <div><p class="contact-label">Email</p><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></div>
-          <div><p class="contact-label">GitHub</p><a href="https://github.com/sheroz10" rel="noopener">github.com/sheroz10</a></div>
-          <div><p class="contact-label">LinkedIn</p><a href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">linkedin.com/in/sheroz-shakir003</a></div>
-          <div><p class="contact-label">CV</p><a href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download PDF</a></div>
-          <div><p class="contact-label">Location</p><span class="contact-plain">Based in South Asia · Remote</span></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast" role="status" hidden></div>
-
-  <noscript><style>.view{display:none!important}.view-detail{display:block!important}</style></noscript>
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+<body data-base="" data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header overlay">
+<div class="scallop" aria-hidden="true"></div>
+<div class="bar wrap">
+<a class="brand" href="index.html" aria-label="Sheroz Shakir, home"><svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true"><g><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc0" transform="rotate(0.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc1" transform="rotate(45.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc2" transform="rotate(90.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc3" transform="rotate(135.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc0" transform="rotate(180.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc1" transform="rotate(225.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc2" transform="rotate(270.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc3" transform="rotate(315.0)"/></g><circle r="22" fill="#ffb703" stroke="#1b1b3a" stroke-width="4"/><g class="helm" transform="scale(0.36)"><circle r="30"/><circle r="9"/><path d="M0.00 -9.00 L0.00 -52.00"/><path d="M7.04 -5.61 L40.66 -32.42"/><path d="M8.77 2.00 L50.70 11.57"/><path d="M3.90 8.11 L22.56 46.85"/><path d="M-3.90 8.11 L-22.56 46.85"/><path d="M-8.77 2.00 L-50.70 11.57"/><path d="M-7.04 -5.61 L-40.66 -32.42"/><circle class="knob" cx="0.00" cy="-52.00" r="5" stroke="none"/><circle class="knob" cx="40.66" cy="-32.42" r="5" stroke="none"/><circle class="knob" cx="50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="-40.66" cy="-32.42" r="5" stroke="none"/></g></svg><span class="brand-name">Sheroz</span></a>
+<nav class="nav-desktop" aria-label="Main"><ul><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html">Journey</a></li><li><a href="about.html">About</a></li></ul></nav>
+<div class="right">
+<div class="theme-controls" data-theme-controls>
+<button class="tc-btn time" type="button" data-time-toggle aria-label="Switch to night"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+<details class="season"><summary class="tc-btn" aria-label="Choose a season"><span data-season-label>Season</span><svg viewBox="0 0 12 12" aria-hidden="true" class="caret"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></summary>
+<div class="menu" role="group" aria-label="Season">
+<button type="button" data-season="winter"><span>Winter</span><small>Haze</small></button>
+<button type="button" data-season="spring"><span>Spring</span><small>Kites</small></button>
+<button type="button" data-season="monsoon"><span>Monsoon</span><small>Rain</small></button>
+<button type="button" data-season="summer"><span>Summer</span><small>Birds</small></button>
+<button type="button" data-season="auto" class="auto"><span>Match my clock</span></button>
+</div></details>
+</div>
+<a class="btn btn-primary hire" href="contact.html">Contact</a>
+<details class="nav-mobile"><summary aria-label="Menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+<nav aria-label="Main (mobile)"><ul><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html">Journey</a></li><li><a href="about.html">About</a></li><li class="more more-first"><a href="cv.html">CV</a></li><li class="more"><a href="contact.html">Contact</a></li></ul></nav></details>
+</div></div></header>
+<main id="main" tabindex="-1">
+<section class="hero" data-hero aria-labelledby="hero-title">
+<div class="scene"><svg class="skyline" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs>
+<filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="sk-scallop" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 0Q20 30 40 0Z" class="p1"/><path d="M8 0Q20 19 32 0Z" class="p2"/><circle cx="20" cy="4" r="3.2" class="p3"/></pattern>
+<pattern id="sk-mirror" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 2L28 15L15 28L2 15Z" fill="#19c37d"/><path d="M15 8L22 15L15 22L8 15Z" fill="#e8fbff"/></pattern>
+</defs>
+<path class="hills-back" d="M0 420 Q120 340 260 380 T520 360 T820 390 T1120 350 T1440 380 L1440 600 L0 600 Z"/>
+<path class="hills-front" d="M0 470 Q160 420 330 450 T700 440 T1060 455 T1440 430 L1440 600 L0 600 Z"/>
+<g transform="translate(70 380)"><rect x="4" y="4" width="86" height="146" class="mon rack"/><path d="M14 26 L76 26 M14 52 L76 52 M14 78 L76 78 M14 104 L76 104 M14 130 L76 130" class="mon rack" fill="none"/><g class="leds"><circle cx="14" cy="30" r="3"/><circle cx="14" cy="56" r="3"/><circle cx="14" cy="82" r="3"/><circle cx="14" cy="108" r="3"/><circle cx="40" cy="30" r="3"/><circle cx="40" cy="56" r="3"/><circle cx="40" cy="82" r="3"/><circle cx="40" cy="108" r="3"/><circle cx="66" cy="30" r="3"/><circle cx="66" cy="56" r="3"/><circle cx="66" cy="82" r="3"/><circle cx="66" cy="108" r="3"/></g></g>
+<g transform="translate(160 420)"><rect x="4" y="4" width="86" height="106" class="mon rack"/><path d="M14 26 L76 26 M14 52 L76 52 M14 78 L76 78" class="mon rack" fill="none"/><g class="leds"><circle cx="14" cy="30" r="3"/><circle cx="14" cy="56" r="3"/><circle cx="14" cy="82" r="3"/><circle cx="40" cy="30" r="3"/><circle cx="40" cy="56" r="3"/><circle cx="40" cy="82" r="3"/><circle cx="66" cy="30" r="3"/><circle cx="66" cy="56" r="3"/><circle cx="66" cy="82" r="3"/></g></g>
+<g transform="translate(290 250)"><path d="M40 280 L52 40 L64 280 Z" class="mon mast"/><path d="M30 280 L76 280 L80 290 L26 290 Z" class="mon mast"/><path d="M58 30 L58 12" class="mon mast" fill="none"/><ellipse cx="30" cy="90" rx="18" ry="12" class="mon mast" transform="rotate(-30 30 90)"/><ellipse cx="78" cy="130" rx="16" ry="11" class="mon mast" transform="rotate(30 78 130)"/><path d="M44 180 L62 180 M42 230 L64 230" class="mon mast" fill="none"/></g>
+<g transform="translate(640 420)">
+<path d="M60 60 L230 60" class="mon pipe" fill="none" stroke-width="8"/>
+<rect x="0" y="34" width="62" height="52" rx="6" class="mon pipe"/><rect x="116" y="34" width="62" height="52" rx="6" class="mon pipe"/><rect x="232" y="34" width="62" height="52" rx="6" class="mon pipe"/>
+<path d="M14 60 l10 0 m-4 -5 l5 5 l-5 5 M130 60 l10 0 m-4 -5 l5 5 l-5 5 M246 60 l10 0 m-4 -5 l5 5 l-5 5" fill="none" stroke="#fff4dc" stroke-width="3"/>
+<rect x="0" y="86" width="294" height="24" class="mon pipe"/>
+</g>
+<g><rect x="1000" y="470" width="44" height="40" rx="5" class="mon pod"/><rect x="1050" y="470" width="44" height="40" rx="5" class="mon pod"/><rect x="1100" y="470" width="44" height="40" rx="5" class="mon pod"/><rect x="1025" y="426" width="44" height="40" rx="5" class="mon pod"/><rect x="1075" y="426" width="44" height="40" rx="5" class="mon pod"/><rect x="1050" y="382" width="44" height="40" rx="5" class="mon pod"/></g>
+<g class="cloudlock" transform="translate(740 150)">
+<path d="M50 112 Q8 112 10 80 Q12 52 44 54 Q48 16 90 14 Q126 12 140 42 Q156 28 178 38 Q198 48 194 70 Q216 76 212 96 Q208 112 186 112 Z" class="mon cloud"/>
+<g transform="translate(62 48) scale(.9)"><path d="M26 54 L26 36 Q26 10 50 10 Q74 10 74 36 L74 54" class="mon lock" fill="none"/><rect x="14" y="54" width="72" height="60" rx="4" class="mon lock"/><path d="M50 74 L50 94" class="mon lock" fill="none"/></g>
+</g>
+<path class="fibre" d="M348 262 Q560 120 790 200 T1110 150"/>
+<g class="sun" transform="translate(1110 128)">
+<g class="petal-ring"><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc0" transform="rotate(0.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc1" transform="rotate(22.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc2" transform="rotate(45.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc3" transform="rotate(67.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc0" transform="rotate(90.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc1" transform="rotate(112.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc2" transform="rotate(135.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc3" transform="rotate(157.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc0" transform="rotate(180.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc1" transform="rotate(202.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc2" transform="rotate(225.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc3" transform="rotate(247.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc0" transform="rotate(270.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc1" transform="rotate(292.5)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc2" transform="rotate(315.0)"/><ellipse cx="0" cy="-86" rx="9" ry="18" class="pc3" transform="rotate(337.5)"/><circle r="66" class="ring-dash" fill="none"/></g>
+<circle r="58" class="sun-disc"/>
+<g class="helm" transform="scale(1.0)"><circle r="30"/><circle r="9"/><path d="M0.00 -9.00 L0.00 -52.00"/><path d="M7.04 -5.61 L40.66 -32.42"/><path d="M8.77 2.00 L50.70 11.57"/><path d="M3.90 8.11 L22.56 46.85"/><path d="M-3.90 8.11 L-22.56 46.85"/><path d="M-8.77 2.00 L-50.70 11.57"/><path d="M-7.04 -5.61 L-40.66 -32.42"/><circle class="knob" cx="0.00" cy="-52.00" r="5" stroke="none"/><circle class="knob" cx="40.66" cy="-32.42" r="5" stroke="none"/><circle class="knob" cx="50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="-40.66" cy="-32.42" r="5" stroke="none"/></g>
+</g>
+<rect class="road" x="0" y="530" width="1440" height="70"/>
+<rect x="0" y="530" width="1440" height="18" fill="url(#sk-scallop)"/>
+<line class="road-line" x1="0" y1="530" x2="1440" y2="530"/>
+<rect x="0" y="556" width="1440" height="30" fill="url(#sk-mirror)"/>
+<g class="flower" transform="translate(1250 585) scale(.55)"><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc0" transform="rotate(0.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc1" transform="rotate(45.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc2" transform="rotate(90.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc3" transform="rotate(135.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc0" transform="rotate(180.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc1" transform="rotate(225.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc2" transform="rotate(270.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc3" transform="rotate(315.0)"/><circle r="14" class="pc3"/></g>
+<g class="flower" transform="translate(190 585) scale(.55)"><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc0" transform="rotate(0.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc1" transform="rotate(45.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc2" transform="rotate(90.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc3" transform="rotate(135.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc0" transform="rotate(180.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc1" transform="rotate(225.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc2" transform="rotate(270.0)"/><ellipse cx="0" cy="-30" rx="7" ry="14" class="pc3" transform="rotate(315.0)"/><circle r="14" class="pc0"/></g>
+</svg></div>
+<canvas class="play-canvas" aria-hidden="true"></canvas>
+<div class="copy wrap" data-hero-copy>
+<h1 id="hero-title">Sheroz Shakir</h1>
+<p class="role">Cloud DevOps Engineer</p>
+<p class="tagline">About 2 years in DevOps: CI/CD pipelines, Kubernetes platforms and GitOps. Based in South Asia.</p>
+<div class="ctas"><a class="btn btn-primary" href="contact.html">Work with me</a><a class="btn btn-ghost" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download resume</a></div>
+<p class="skip"><a href="cv.html">Skip to the facts: read my CV →</a></p>
+</div>
+<p class="hint" data-play-hint aria-live="polite"></p>
+</section>
+<section class="proof" aria-labelledby="proof"><div class="scallop flip" aria-hidden="true"></div><div class="wrap"><h2 id="proof" class="visually-hidden">In numbers</h2>
+<ul class="stats"><li><strong>~2 yrs</strong><span>DevOps at i2c Inc., a payments fintech</span></li><li><strong>1000+</strong><span>CI/CD pipelines designed &amp; maintained</span></li><li><strong>27+</strong><span>scrum teams supported with incident response</span></li><li><strong>300+</strong><span>batch processes monitored</span></li><li><strong>GCP</strong><span>Associate Cloud Engineer certified</span></li></ul></div></section>
+<section class="section wrap" aria-labelledby="now"><p class="plate">Newest first</p><h2 id="now" class="paint-title">Where I've worked &amp; studied</h2>
+<ul class="firms"><li><a class="firm" href="journey/i2c.html" style="--acc:#ff8a1f"><div class="medal md" style="--acc:#ff8a1f"><span class="ini">i2c</span></div><strong>i2c Inc.</strong><span class="what">TeamCity, Argo CD, Kubernetes &amp; GitOps</span><span class="yrs">Feb 2025 – Present</span></a></li><li><a class="firm" href="journey/invictus-hub.html" style="--acc:#19c37d"><div class="medal md" style="--acc:#19c37d"><span class="ini">IH</span></div><strong>Invictus Hub</strong><span class="what">Intern Laravel Developer</span><span class="yrs">Dec 2024 – Feb 2025</span></a></li><li><a class="firm" href="journey/eamiq-logics.html" style="--acc:#3d7bff"><div class="medal md" style="--acc:#3d7bff"><span class="ini">EL</span></div><strong>Eamiq Logics</strong><span class="what">Intern Backend Developer (Flask)</span><span class="yrs">Jun 2023 – Aug 2023</span></a></li><li><a class="firm" href="journey/pucit.html" style="--acc:#ff3d7f"><div class="medal md" style="--acc:#ff3d7f"><span class="ini">PU</span></div><strong>PUCIT</strong><span class="what">Bachelor in Computer Science</span><span class="yrs">Sep 2021 – May 2025</span></a></li></ul>
+<div class="row-ctas"><a class="btn btn-primary" href="experience.html">See my experience</a><a class="btn btn-ghost" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download resume</a></div></section>
+<section class="section services" aria-labelledby="svc"><div class="wrap"><p class="plate">Services</p><h2 id="svc" class="paint-title">What I can do for your team</h2>
+<ul class="svc-list"><li><a href="services.html#cicd" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="14" cy="12" r="4"/><circle cx="14" cy="36" r="4"/><circle cx="34" cy="24" r="4"/><path d="M14 16v16M18 14c8 2 12 6 12 6"/></svg><strong>CI/CD platforms</strong></a></li><li><a href="services.html#k8s" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 4l17 8v14c0 9-7 16-17 18C14 42 7 35 7 26V12z"/><circle cx="24" cy="23" r="4"/><path d="M24 8v11M24 27v11M11 17l9 4M37 17l-9 4M13 34l8-7M35 34l-8-7"/></svg><strong>Kubernetes platforms</strong></a></li><li><a href="services.html#security" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0 1 16 0v6M24 30v5"/></svg><strong>Security &amp; secrets</strong></a></li><li><a href="services.html#iac" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 6l16 8-16 8-16-8zM8 24l16 8 16-8M8 34l16 8 16-8"/></svg><strong>Infrastructure as code &amp; automation</strong></a></li><li><a href="services.html#obs" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="8" width="36" height="26" rx="3"/><path d="M12 24l6-7 6 5 6-9 6 6M18 40h12"/></svg><strong>Monitoring &amp; logging</strong></a></li><li><a href="services.html#backend" class="svc"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 36a8 8 0 0 1-1-16 11 11 0 0 1 21-2 8 8 0 0 1 1 18z"/></svg><strong>Backend &amp; developer tooling</strong></a></li></ul>
+<div class="svc-cta"><a class="btn btn-primary" href="contact.html">Start a project</a><a class="btn btn-ghost" href="services.html">How I can help</a></div></div></section>
+<section class="section wrap" aria-labelledby="explore"><p class="plate">Every section, its own place</p><h2 id="explore" class="paint-title">Go as deep as you like</h2>
+<ul class="signs"><li><a class="sign" href="experience.html" style="--c:#ff3d7f"><strong>Experience</strong><span>Every role, newest first, with its own chapter page.</span></a></li><li><a class="sign" href="projects.html" style="--c:#ffb627"><strong>Projects</strong><span>GitOps, Terraform, automation and full stack projects.</span></a></li><li><a class="sign" href="certifications.html" style="--c:#19c37d"><strong>Certifications</strong><span>Google Cloud Associate Cloud Engineer.</span></a></li><li><a class="sign" href="education.html" style="--c:#9fb6ff"><strong>Education</strong><span>Bachelor in Computer Science, PUCIT.</span></a></li><li><a class="sign" href="journey.html" style="--c:#ff8a1f"><strong>Journey</strong><span>Every chapter, from university to today.</span></a></li><li><a class="sign" href="about.html" style="--c:#22e1ff"><strong>About</strong><span>How I work, what I value, and a short intro video.</span></a></li></ul>
+<p class="cv-link"><a href="cv.html">Short on time? Everything on one page: the CV →</a></p></section>
+<section class="arcade section" aria-labelledby="arcade-title" data-no-print><div class="wrap"><p class="plate">Arcade · 30 seconds each</p><h2 id="arcade-title" class="paint-title">Play while you're here</h2>
+<p class="lede">Two tiny games about the work I do. Press <kbd>`</kbd> any time for a hidden terminal.</p>
+<div class="grid grid-2 games">
+<article class="game card" data-game="firewall"><header><h3>🛡️ Block the attack</h3><p>Attacks race toward the gate. Tap the red ones to block them, and let real users through.</p></header>
+<div class="stage"><canvas tabindex="0" aria-label="🛡️ Block the attack game area" data-canvas></canvas>
+<div class="cover" data-cover><p class="lesson">Security that stops attacks without stopping the business.</p><button type="button" class="btn btn-primary" data-play>Play</button><p class="nojs">This game needs JavaScript.</p></div>
+<div class="over" data-over hidden><p class="over-title" data-over-title></p><p class="over-text" data-over-text></p><div class="over-actions"><button type="button" class="btn btn-ghost" data-again>Play again</button><a class="btn btn-primary" href="contact.html">Let's talk</a></div></div>
+</div></article>
+<article class="game card" data-game="pods"><header><h3>⎈ Self-healing pods</h3><p>Move the controller to catch the green pods and heal them. Avoid the red failures.</p></header>
+<div class="stage"><canvas tabindex="0" aria-label="⎈ Self-healing pods game area" data-canvas></canvas>
+<div class="cover" data-cover><p class="lesson">Kubernetes keeps what you declare running.</p><button type="button" class="btn btn-primary" data-play>Play</button><p class="nojs">This game needs JavaScript.</p></div>
+<div class="over" data-over hidden><p class="over-title" data-over-title></p><p class="over-text" data-over-text></p><div class="over-actions"><button type="button" class="btn btn-ghost" data-again>Play again</button><a class="btn btn-primary" href="contact.html">Let's talk</a></div></div>
+</div></article>
+</div></div></section>
+</main><footer class="site-footer">
+<div class="cta-band"><div class="wrap band-inner">
+<div><p class="eyebrow">Next stop</p><p class="band-title">Need pipelines and clusters that just work?</p></div>
+<div class="band-actions"><a class="btn btn-primary" href="contact.html">Let's talk</a><a class="btn btn-ghost" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV</a></div>
+</div></div>
+<div class="mirror-strip" aria-hidden="true"></div>
+<div class="wrap inner">
+<div class="about"><p class="name">Sheroz Shakir</p><p class="muted">Cloud DevOps Engineer. CI/CD, Kubernetes, GitOps and automation. Based in South Asia, available for remote freelance projects.</p><p><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></p>
+<button type="button" class="term-btn" data-open-terminal hidden><span aria-hidden="true">&gt;_</span> Open the terminal <kbd>`</kbd></button></div>
+<nav aria-label="All sections"><p class="col-title">Sections</p><ul class="cols"><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html">Journey</a></li><li><a href="about.html">About</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Elsewhere"><p class="col-title">Find me on</p><ul class="social">
+<li><a href="https://linkedin.com/in/sheroz-shakir003" rel="me noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn" style="--sc:#0a66c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a></li>
+<li><a href="https://github.com/sheroz10" rel="me noopener" target="_blank" aria-label="GitHub (opens in a new tab)" title="GitHub" style="--sc:#1b1b3a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+<li><a href="mailto:sherozshakir786@gmail.com" aria-label="Email Sheroz" title="Email" style="--sc:#d62839"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5.5 8-5.5V7l-8 5.5z"/></svg></a></li>
+</ul></nav>
+</div>
+<div class="wrap base muted"><span>© 2026 Sheroz Shakir</span><span>No trackers, no cookies.</span></div>
+</footer>
+<dialog class="term" data-terminal aria-label="Terminal">
+<div class="tbar"><i></i><i></i><i></i><span>sheroz@portfolio: ~</span><button type="button" class="close" data-term-close aria-label="Close terminal">×</button></div>
+<div class="out" data-term-out aria-live="polite"></div>
+<form class="line" data-term-form><label for="term-in" class="prompt">$</label><input id="term-in" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-term-in></form>
+</dialog>
+<div class="cm" data-cluster hidden data-no-print>
+<div class="toast" data-cm-toast role="status" aria-live="polite"></div>
+<div class="panel" data-cm-panel hidden>
+<div class="head"><p class="title">Light up the cluster</p><button type="button" class="x" data-cm-close aria-label="Close the cluster map">×</button></div>
+<p class="sub">Each section is a node. Visit it to bring it up.</p>
+<p class="state" data-cm-state></p>
+<div class="actions"><a class="btn btn-primary talk" href="contact.html" data-cm-talk hidden>Let's talk →</a><button type="button" class="reset" data-cm-reset>Reset</button></div>
+</div>
+<button type="button" class="fab" data-cm-fab aria-expanded="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8.7-5 8.7 5 0 10-8.7 5-8.7-5Z" fill="none" stroke="currentColor"/><circle r="3"/></svg><span data-cm-count>0/7</span><span class="visually-hidden">nodes ready. Open the cluster map.</span></button>
+</div>
+<script>window.SITE = {"name": "Sheroz Shakir", "role": "Cloud DevOps Engineer", "location": "Based in South Asia", "bio": "DevOps engineer with about 2 years at i2c Inc., a payments-processing fintech, running CI/CD, Kubernetes and GitOps for production-grade systems. Owns a self-hosted TeamCity with 1000+ pipelines and runs Argo CD.", "email": "sherozshakir786@gmail.com", "github": "https://github.com/sheroz10", "certs": [{"name": "Google Cloud Associate Cloud Engineer", "issuer": "Google Cloud"}], "jobs": [{"company": "i2c Inc.", "role": "Cloud DevOps Engineer (Automation)", "period": "Jan 2026 - Present"}, {"company": "i2c Inc.", "role": "Associate Cloud DevOps Engineer (SRE & Release -> Automation)", "period": "Feb 2025 - Jan 2026"}, {"company": "Invictus Hub", "role": "Intern Laravel Developer", "period": "Dec 2024 - Feb 2025"}, {"company": "Eamiq Logics", "role": "Intern Backend Developer", "period": "Jun 2023 - Aug 2023"}]};</script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

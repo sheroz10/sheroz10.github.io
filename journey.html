@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-time="day" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journey · Sheroz Shakir</title>
+<meta name="description" content="Sheroz Shakir&#x27;s journey through work, internships and study.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fff4dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f2a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Journey · Sheroz Shakir">
+<meta property="og:description" content="Sheroz Shakir&#x27;s journey through work, internships and study.">
+<meta property="og:image" content="https://sheroz10.github.io/assets/og-image.png">
+<script>
+(function () {
+  var d = document.documentElement, saved = {};
+  try { saved = JSON.parse(localStorage.getItem('ss-theme') || '{}') || {}; } catch (e) {}
+  var now = new Date(), h = now.getHours(), m = now.getMonth() + 1;
+  d.dataset.time = saved.time || (h >= 6 && h < 18 ? 'day' : 'night');
+  d.dataset.season = saved.season || (m >= 10 || m <= 2 ? 'winter' : m <= 4 ? 'spring' : m <= 6 ? 'summer' : 'monsoon');
+  d.dataset.js = 'on';
+})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-base="" data-page="journey">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="scallop" aria-hidden="true"></div>
+<div class="bar wrap">
+<a class="brand" href="index.html" aria-label="Sheroz Shakir, home"><svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true"><g><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc0" transform="rotate(0.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc1" transform="rotate(45.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc2" transform="rotate(90.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc3" transform="rotate(135.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc0" transform="rotate(180.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc1" transform="rotate(225.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc2" transform="rotate(270.0)"/><ellipse cx="0" cy="-36" rx="7" ry="13" class="pc3" transform="rotate(315.0)"/></g><circle r="22" fill="#ffb703" stroke="#1b1b3a" stroke-width="4"/><g class="helm" transform="scale(0.36)"><circle r="30"/><circle r="9"/><path d="M0.00 -9.00 L0.00 -52.00"/><path d="M7.04 -5.61 L40.66 -32.42"/><path d="M8.77 2.00 L50.70 11.57"/><path d="M3.90 8.11 L22.56 46.85"/><path d="M-3.90 8.11 L-22.56 46.85"/><path d="M-8.77 2.00 L-50.70 11.57"/><path d="M-7.04 -5.61 L-40.66 -32.42"/><circle class="knob" cx="0.00" cy="-52.00" r="5" stroke="none"/><circle class="knob" cx="40.66" cy="-32.42" r="5" stroke="none"/><circle class="knob" cx="50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-22.56" cy="46.85" r="5" stroke="none"/><circle class="knob" cx="-50.70" cy="11.57" r="5" stroke="none"/><circle class="knob" cx="-40.66" cy="-32.42" r="5" stroke="none"/></g></svg><span class="brand-name">Sheroz</span></a>
+<nav class="nav-desktop" aria-label="Main"><ul><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html" aria-current="page">Journey</a></li><li><a href="about.html">About</a></li></ul></nav>
+<div class="right">
+<div class="theme-controls" data-theme-controls>
+<button class="tc-btn time" type="button" data-time-toggle aria-label="Switch to night"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+<details class="season"><summary class="tc-btn" aria-label="Choose a season"><span data-season-label>Season</span><svg viewBox="0 0 12 12" aria-hidden="true" class="caret"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></summary>
+<div class="menu" role="group" aria-label="Season">
+<button type="button" data-season="winter"><span>Winter</span><small>Haze</small></button>
+<button type="button" data-season="spring"><span>Spring</span><small>Kites</small></button>
+<button type="button" data-season="monsoon"><span>Monsoon</span><small>Rain</small></button>
+<button type="button" data-season="summer"><span>Summer</span><small>Birds</small></button>
+<button type="button" data-season="auto" class="auto"><span>Match my clock</span></button>
+</div></details>
+</div>
+<a class="btn btn-primary hire" href="contact.html">Contact</a>
+<details class="nav-mobile"><summary aria-label="Menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+<nav aria-label="Main (mobile)"><ul><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html" aria-current="page">Journey</a></li><li><a href="about.html">About</a></li><li class="more more-first"><a href="cv.html">CV</a></li><li class="more"><a href="contact.html">Contact</a></li></ul></nav></details>
+</div></div></header>
+<main id="main" tabindex="-1"><header class="page-head"><div class="wrap"><p class="plate">Journey · newest first</p><h1>Every chapter has a page</h1><p class=lede>Start with today and scroll back to where it began. Tap any stop for its own page.</p></div><hr class="tile-rule"></header><section class="wrap road" aria-label="Chapters">
+<div class="card next-card"><p class="plate">What I focus on</p><p class="goal">Reliable delivery: pipelines, platforms and GitOps that teams can trust.</p>
+<ul class="check"><li>CI/CD platform ownership: a self-hosted TeamCity with 1000+ pipelines, moving to pipeline-as-code in Bitbucket.</li><li>Kubernetes and GitOps operations with a central, Helm-managed Argo CD.</li><li>Infrastructure as code and automation with Terraform, Ansible and shell scripts.</li><li>Security hardening in a regulated environment: Vault, External Secrets Operator, Trivy scanning and SBOMs.</li></ul>
+<a class="btn btn-primary" href="contact.html">Work with me</a></div>
+<ol class="stops"><li style="--acc:#ff8a1f"><a href="journey/i2c.html" class="stop"><span class="yr">2025 – Now</span><div class="medal sm" style="--acc:#ff8a1f"><span class="ini">i2c</span></div><span class="txt"><span class="kind">Work</span><strong>i2c Inc.</strong><span class="t">Cloud DevOps Engineer (Automation)</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li style="--acc:#19c37d"><a href="journey/invictus-hub.html" class="stop"><span class="yr">2024 – 2025</span><div class="medal sm" style="--acc:#19c37d"><span class="ini">IH</span></div><span class="txt"><span class="kind">Internship</span><strong>Invictus Hub</strong><span class="t">Intern Laravel Developer</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li style="--acc:#3d7bff"><a href="journey/eamiq-logics.html" class="stop"><span class="yr">2023</span><div class="medal sm" style="--acc:#3d7bff"><span class="ini">EL</span></div><span class="txt"><span class="kind">Internship</span><strong>Eamiq Logics</strong><span class="t">Intern Backend Developer</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li style="--acc:#ff3d7f"><a href="journey/pucit.html" class="stop"><span class="yr">2021 – 2025</span><div class="medal sm" style="--acc:#ff3d7f"><span class="ini">PU</span></div><span class="txt"><span class="kind">Study</span><strong>Punjab University College of Information Technology (PUCIT)</strong><span class="t">Bachelor in Computer Science</span></span><span class="arrow" aria-hidden="true">→</span></a></li></ol></section></main><footer class="site-footer">
+<div class="cta-band"><div class="wrap band-inner">
+<div><p class="eyebrow">Next stop</p><p class="band-title">Need pipelines and clusters that just work?</p></div>
+<div class="band-actions"><a class="btn btn-primary" href="contact.html">Let's talk</a><a class="btn btn-ghost" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV</a></div>
+</div></div>
+<div class="mirror-strip" aria-hidden="true"></div>
+<div class="wrap inner">
+<div class="about"><p class="name">Sheroz Shakir</p><p class="muted">Cloud DevOps Engineer. CI/CD, Kubernetes, GitOps and automation. Based in South Asia, available for remote freelance projects.</p><p><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></p>
+<button type="button" class="term-btn" data-open-terminal hidden><span aria-hidden="true">&gt;_</span> Open the terminal <kbd>`</kbd></button></div>
+<nav aria-label="All sections"><p class="col-title">Sections</p><ul class="cols"><li><a href="services.html">Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="certifications.html">Certifications</a></li><li><a href="education.html">Education</a></li><li><a href="journey.html">Journey</a></li><li><a href="about.html">About</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Elsewhere"><p class="col-title">Find me on</p><ul class="social">
+<li><a href="https://linkedin.com/in/sheroz-shakir003" rel="me noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn" style="--sc:#0a66c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a></li>
+<li><a href="https://github.com/sheroz10" rel="me noopener" target="_blank" aria-label="GitHub (opens in a new tab)" title="GitHub" style="--sc:#1b1b3a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></li>
+<li><a href="mailto:sherozshakir786@gmail.com" aria-label="Email Sheroz" title="Email" style="--sc:#d62839"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5.5 8-5.5V7l-8 5.5z"/></svg></a></li>
+</ul></nav>
+</div>
+<div class="wrap base muted"><span>© 2026 Sheroz Shakir</span><span>No trackers, no cookies.</span></div>
+</footer>
+<dialog class="term" data-terminal aria-label="Terminal">
+<div class="tbar"><i></i><i></i><i></i><span>sheroz@portfolio: ~</span><button type="button" class="close" data-term-close aria-label="Close terminal">×</button></div>
+<div class="out" data-term-out aria-live="polite"></div>
+<form class="line" data-term-form><label for="term-in" class="prompt">$</label><input id="term-in" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-term-in></form>
+</dialog>
+<div class="cm" data-cluster hidden data-no-print>
+<div class="toast" data-cm-toast role="status" aria-live="polite"></div>
+<div class="panel" data-cm-panel hidden>
+<div class="head"><p class="title">Light up the cluster</p><button type="button" class="x" data-cm-close aria-label="Close the cluster map">×</button></div>
+<p class="sub">Each section is a node. Visit it to bring it up.</p>
+<p class="state" data-cm-state></p>
+<div class="actions"><a class="btn btn-primary talk" href="contact.html" data-cm-talk hidden>Let's talk →</a><button type="button" class="reset" data-cm-reset>Reset</button></div>
+</div>
+<button type="button" class="fab" data-cm-fab aria-expanded="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8.7-5 8.7 5 0 10-8.7 5-8.7-5Z" fill="none" stroke="currentColor"/><circle r="3"/></svg><span data-cm-count>0/7</span><span class="visually-hidden">nodes ready. Open the cluster map.</span></button>
+</div>
+<script>window.SITE = {"name": "Sheroz Shakir", "role": "Cloud DevOps Engineer", "location": "Based in South Asia", "bio": "DevOps engineer with about 2 years at i2c Inc., a payments-processing fintech, running CI/CD, Kubernetes and GitOps for production-grade systems. Owns a self-hosted TeamCity with 1000+ pipelines and runs Argo CD.", "email": "sherozshakir786@gmail.com", "github": "https://github.com/sheroz10", "certs": [{"name": "Google Cloud Associate Cloud Engineer", "issuer": "Google Cloud"}], "jobs": [{"company": "i2c Inc.", "role": "Cloud DevOps Engineer (Automation)", "period": "Jan 2026 - Present"}, {"company": "i2c Inc.", "role": "Associate Cloud DevOps Engineer (SRE & Release -> Automation)", "period": "Feb 2025 - Jan 2026"}, {"company": "Invictus Hub", "role": "Intern Laravel Developer", "period": "Dec 2024 - Feb 2025"}, {"company": "Eamiq Logics", "role": "Intern Backend Developer", "period": "Jun 2023 - Aug 2023"}]};</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
