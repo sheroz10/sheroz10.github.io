@@ -3,141 +3,253 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sheroz Shakir | Full Stack &amp; DevOps Engineer</title>
-  <meta name="description" content="Sheroz Shakir is a Full Stack and DevOps engineer with about 2 years of experience in CI/CD, Kubernetes, GitOps and cloud infrastructure, plus a Python and Laravel background. Based in South Asia and available for remote freelance work.">
+  <title>Sheroz Shakir | Cloud DevOps Engineer</title>
+  <meta name="description" content="Sheroz Shakir, Cloud DevOps Engineer. A single-page portfolio with an interactive terminal and a detailed recruiter-friendly view. CI/CD, Kubernetes, GitOps and cloud infrastructure. Based in South Asia.">
   <meta name="author" content="Sheroz Shakir">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#0f0f0f">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Sheroz Shakir | Full Stack &amp; DevOps Engineer">
-  <meta property="og:description" content="CI/CD, Kubernetes, GitOps and cloud, with full stack Python and Laravel. Available for remote freelance projects.">
+  <meta property="og:title" content="Sheroz Shakir | Cloud DevOps Engineer">
+  <meta property="og:description" content="Interactive terminal portfolio: CI/CD, Kubernetes, GitOps and cloud infrastructure, with a Python and Laravel background.">
   <meta property="og:image" content="assets/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var h = location.hash.replace('#', '');
+      var v = (h === 'detail' || h === 'classic') ? h : 'terminal';
+      try { var s = sessionStorage.getItem('view'); if (!h && (s === 'detail' || s === 'classic')) v = s; } catch (e) {}
+      document.documentElement.setAttribute('data-view', v);
+      if (v === 'classic') document.documentElement.setAttribute('data-classic', '1');
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Sheroz Shakir",
-    "jobTitle": "Full Stack & DevOps Engineer",
+    "jobTitle": "Cloud DevOps Engineer",
     "email": "mailto:sherozshakir786@gmail.com",
     "url": "https://sheroz10.github.io/",
     "sameAs": ["https://github.com/sheroz10", "https://linkedin.com/in/sheroz-shakir003"],
-    "knowsAbout": ["DevOps", "CI/CD", "Kubernetes", "GitOps", "Argo CD", "Terraform", "Docker", "Google Cloud", "Python", "FastAPI", "Laravel"]
+    "knowsAbout": ["DevOps", "CI/CD", "Kubernetes", "GitOps", "Argo CD", "TeamCity", "Terraform", "Docker", "Google Cloud", "Python", "FastAPI", "Laravel"]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Sheroz Shakir, back to top">
-        <span class="brand-mark" aria-hidden="true">SS</span>
-        <span class="brand-name">Sheroz Shakir</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a class="nav-cta" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Floating tech icons -->
+  <div class="bg-icons" aria-hidden="true" id="bg-icons"></div>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Available for remote freelance projects</p>
-          <h1 id="hero-title">Sheroz Shakir</h1>
-          <p class="hero-role">Full Stack <span class="amp">&amp;</span> DevOps Engineer</p>
-          <p class="hero-lead">I build and run reliable delivery pipelines, Kubernetes platforms and GitOps workflows, and I write the backend services that ship through them. About 2 years of DevOps experience in a payments fintech, backed by a Python and Laravel development background.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:sherozshakir786@gmail.com">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l8 5 8-5V6H4Zm16 12V8.9l-7.4 4.6a1 1 0 0 1-1.1 0L4 8.9V18h16Z"/></svg>
-              Email me
-            </a>
-            <a class="btn btn-ghost" href="Sheroz_Shakir_DevOps_Resume.pdf" download>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></svg>
-              Download CV
-            </a>
+  <!-- ============ TERMINAL VIEW ============ -->
+  <div class="view view-terminal" id="view-terminal">
+    <div class="term-stage" id="term-stage">
+      <div class="term-intro" id="term-intro">
+        <h1 class="term-name">Sheroz Shakir</h1>
+        <div class="term-role">Cloud DevOps Engineer · Based in South Asia</div>
+        <div class="term-hint">Type commands below to explore. Start with <span class="amber">help</span>.</div>
+      </div>
+      <div class="pill-row" id="pill-row">
+        <button class="pill-btn" type="button" data-action="detail">Prefer a scrollable page? Open the detailed view</button>
+      </div>
+
+      <section class="terminal" id="terminal" aria-label="Interactive terminal">
+        <div class="terminal-header">
+          <div class="lights">
+            <button class="light light-close" type="button" aria-label="Close terminal" title="Close terminal" data-action="close"><span>×</span></button>
+            <button class="light light-min" type="button" aria-label="Minimise" title="Minimise" data-action="minimise"><span>−</span></button>
+            <button class="light light-max" type="button" aria-label="Maximise" title="Maximise" data-action="maximise"><span>+</span></button>
           </div>
-          <ul class="hero-meta">
-            <li>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z"/></svg>
-              Based in South Asia
-            </li>
-            <li><a href="https://github.com/sheroz10" rel="noopener">github.com/sheroz10</a></li>
-            <li><a href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">linkedin.com/in/sheroz-shakir003</a></li>
-          </ul>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Terminal tabs"></div>
+          <button class="tab-new" id="tab-new" type="button" title="New tab" aria-label="New tab">+</button>
         </div>
+        <div class="terminal-body" id="terminal-body"></div>
+      </section>
 
-        <div class="hero-card" aria-hidden="true">
-          <div class="term">
-            <div class="term-bar"><span></span><span></span><span></span><em>deploy.yaml</em></div>
-<pre class="term-body"><code><span class="c"># GitOps delivery</span>
-<span class="k">apiVersion:</span> argoproj.io/v1alpha1
-<span class="k">kind:</span> Application
-<span class="k">spec:</span>
-  <span class="k">source:</span>
-    <span class="k">repoURL:</span> <span class="s">github.com/sheroz10</span>
-    <span class="k">path:</span> <span class="s">chart/</span>
-    <span class="k">helm:</span>
-      <span class="k">valueFiles:</span>
-        - <span class="s">values/10-qa.yaml</span>
-  <span class="k">syncPolicy:</span>
-    <span class="k">automated:</span> {}</code></pre>
+      <div class="classic-link-row" id="classic-link-row">
+        <button class="link-btn" type="button" data-action="classic">Open classic resume view</button>
+      </div>
+    </div>
+
+    <!-- Minimised state -->
+    <div class="term-stage minimised-stage" id="minimised-stage" hidden>
+      <div class="term-intro">
+        <h1 class="term-name">Sheroz Shakir</h1>
+        <div class="term-role">Cloud DevOps Engineer · Based in South Asia</div>
+        <div class="term-hint">Type commands below to explore. Start with <span class="amber">help</span>.</div>
+        <div class="pill-row">
+          <button class="pill-btn" type="button" data-action="detail">Prefer a scrollable page? Open the detailed view</button>
+        </div>
+      </div>
+    </div>
+    <button class="dock" id="dock" type="button" hidden aria-label="Restore terminal"><span class="dock-dot"></span>sheroz@portfolio <span class="dock-muted">bash</span></button>
+  </div>
+
+  <!-- ============ DETAILED (RECRUITER) VIEW ============ -->
+  <main class="view view-detail" id="view-detail">
+    <div class="detail-wrap" id="main">
+      <!-- Hero row -->
+      <div class="grid-2 hero-row">
+        <div class="hero-left">
+          <p class="eyebrow">Cloud DevOps Engineer</p>
+          <h1 class="detail-name">Sheroz Shakir</h1>
+          <p class="detail-tagline">CI/CD, Kubernetes and GitOps for production systems</p>
+          <p class="detail-bio">I build and run reliable delivery pipelines, Kubernetes platforms and GitOps workflows, and I write the backend services that ship through them. About 2 years of DevOps experience in a payments fintech, backed by a Python and Laravel development background.</p>
+          <div class="chips" id="hero-chips"></div>
+          <div class="btn-row">
+            <a class="btn btn-amber" href="mailto:sherozshakir786@gmail.com">Contact</a>
+            <a class="btn btn-outline" href="https://github.com/sheroz10" rel="noopener">GitHub</a>
+            <a class="btn btn-outline" href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">LinkedIn</a>
+            <a class="btn btn-amber-outline" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV</a>
           </div>
-          <div class="float-chip chip-1"><span class="chip-dot ok"></span>Argo CD synced</div>
-          <div class="float-chip chip-2"><span class="chip-dot"></span>TeamCity · 1000+ pipelines</div>
+          <button class="link-btn" type="button" data-action="terminal">Prefer the terminal view? Open the interactive CLI.</button>
+        </div>
+        <div class="hero-right">
+          <div class="card impact-card" id="impact-card">
+            <p class="card-label">Selected impact</p>
+            <div class="impact-grid" id="impact-grid"></div>
+            <div class="impact-overlay" id="impact-overlay" hidden></div>
+          </div>
+          <div class="card">
+            <p class="card-label">Core stack</p>
+            <p class="card-sub">The technologies I work with most often.</p>
+            <div class="chips chips-sm" id="core-stack"></div>
+          </div>
         </div>
       </div>
 
-      <div class="container">
-        <ul class="stats" aria-label="Highlights">
-          <li><strong>~2 yrs</strong><span>DevOps at i2c Inc.</span></li>
-          <li><strong>1000+</strong><span>CI/CD pipelines designed &amp; maintained</span></li>
-          <li><strong>27+</strong><span>scrum teams supported</span></li>
-          <li><strong>GCP</strong><span>Associate Cloud Engineer certified</span></li>
-        </ul>
+      <!-- About + core skills -->
+      <div class="grid-2">
+        <div class="card card-scroll">
+          <p class="card-label">About</p>
+          <div class="scroll-area">
+            <p>I'm a DevOps engineer with about 2 years at <strong>i2c Inc.</strong>, a payments-processing fintech, where I run CI/CD, Kubernetes and GitOps for production-grade systems across Dev, QA, UAT, Staging, Performance and Production.</p>
+            <p>I own a self-hosted TeamCity platform with 1000+ pipelines and a central Argo CD, build and troubleshoot Docker containers, and harden infrastructure in a regulated environment. Before moving into DevOps I built backends with Python (FastAPI, Flask) and Laravel, which makes it easy for me to work closely with developers and understand what they need from a platform.</p>
+            <p>I'm <strong>based in South Asia</strong> and <strong>available for remote freelance work</strong>: CI/CD setup, Kubernetes and GitOps, cloud infrastructure as code, containerisation, monitoring, and full stack or backend web applications.</p>
+          </div>
+        </div>
+        <div class="card card-scroll">
+          <p class="card-label">Core skills</p>
+          <div class="scroll-area skill-groups" id="skill-groups"></div>
+        </div>
       </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
+      <!-- Intro video -->
+      <div class="card video-card" id="intro">
+        <p class="card-label">Intro video</p>
+        <p class="card-sub">Under a minute on what I do, key highlights and selected projects.</p>
+        <figure class="video-figure">
+          <video controls preload="metadata" playsinline poster="assets/intro-poster.jpg" width="1920" height="1080">
+            <source src="intro.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="intro.mp4">Download the intro video</a>.
+          </video>
+        </figure>
+      </div>
+
+      <!-- Strengths + focus -->
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-label">Engineering strengths</p>
+          <ul class="dot-list" id="strengths"></ul>
+        </div>
+        <div class="card">
+          <p class="card-label">Platform &amp; architecture work</p>
+          <ul class="dot-list" id="architecture"></ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <h2 class="section-title">Featured projects</h2>
+        <p class="section-sub">DevOps, cloud and full stack projects. Where the code is public, the card links to its GitHub repository.</p>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="more-repos">More repositories: <a href="https://github.com/sheroz10?tab=repositories" rel="noopener">github.com/sheroz10</a></p>
+      </div>
+
+      <!-- Experience + contact/status -->
+      <div class="grid-2 items-start">
         <div>
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">DevOps depth, full stack roots</h2>
+          <h2 class="section-title">Experience snapshot</h2>
+          <div class="exp-list" id="exp-list"></div>
         </div>
-        <div class="about-body">
-          <p>I'm a DevOps engineer with about 2 years at <strong>i2c Inc.</strong>, a payments-processing fintech, where I run CI/CD, Kubernetes and GitOps for production-grade systems across Dev, QA, UAT, Staging, Performance and Production.</p>
-          <p>I own a self-hosted TeamCity platform with 1000+ pipelines and a central Argo CD, build and troubleshoot Docker containers, and harden infrastructure in a regulated environment. Before moving into DevOps I built backends with Python (FastAPI, Flask) and Laravel, which makes it easy for me to work closely with developers and understand what they need from a platform.</p>
-          <p>I'm <strong>based in South Asia</strong> and <strong>available for remote freelance work</strong>: CI/CD setup, Kubernetes and GitOps, cloud infrastructure as code, containerisation, monitoring, and full stack or backend web applications.</p>
-          <ul class="about-tags" aria-label="Focus areas">
-            <li>CI/CD &amp; GitOps</li><li>Kubernetes</li><li>Cloud &amp; IaC</li><li>Python backends</li><li>Laravel apps</li>
-          </ul>
+        <div class="side-stack">
+          <div>
+            <h2 class="section-title">Education &amp; certification</h2>
+            <div class="card edu-card">
+              <div>
+                <p class="edu-title">Bachelor in Computer Science</p>
+                <p class="edu-org">Punjab University College of Information Technology (PUCIT)</p>
+                <p class="edu-meta">Sep 2021 – May 2025 · CGPA 3.37/4.00</p>
+              </div>
+              <div>
+                <p class="edu-title">Google Cloud Certified</p>
+                <p class="edu-org">Associate Cloud Engineer</p>
+                <p class="edu-meta">Google Cloud</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 class="section-title">Contact</h2>
+            <div class="card">
+              <p class="contact-lead">Available for remote freelance work in DevOps, cloud infrastructure and full stack development. Send me a short note about your project and I'll get back to you.</p>
+              <div class="btn-row">
+                <a class="btn btn-amber btn-sm" href="mailto:sherozshakir786@gmail.com">Email</a>
+                <a class="btn btn-outline btn-sm" href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">LinkedIn</a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/sheroz10" rel="noopener">GitHub</a>
+                <a class="btn btn-amber-outline btn-sm" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV (PDF)</a>
+              </div>
+              <p class="contact-email"><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="card status-card">
+            <p class="card-label">System status</p>
+            <div class="status-lines">
+              <div class="status-line"><span class="ping"><span></span><span></span></span><span class="st-key">availability:</span> <span class="st-val">open to freelance projects</span></div>
+              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">experience</span> <span class="st-val">~2 years in DevOps</span></div>
+              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">region</span> <span class="st-val">Based in South Asia · Remote</span></div>
+              <div class="status-line"><span class="st-dollar">$</span> <span class="st-label">contact</span> <span class="st-val">email</span></div>
+            </div>
+            <p class="status-foot"><span class="ok">●</span> All systems operational</p>
+          </div>
         </div>
+      </div>
+
+      <div class="detail-foot">
+        <button class="link-btn" type="button" data-action="classic">Open classic resume view</button>
+        <p class="copyright">© <span class="year">2026</span> Sheroz Shakir · Cloud DevOps Engineer</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ CLASSIC RESUME VIEW ============ -->
+  <div class="view view-classic" id="view-classic" role="dialog" aria-modal="true" aria-label="Classic resume view">
+    <nav class="classic-nav" aria-label="Classic view sections">
+      <div class="classic-nav-inner">
+        <button class="classic-back" type="button" data-action="classic-back">← Back</button>
+        <button class="classic-tab is-active" type="button" data-target="c-about">about</button>
+        <button class="classic-tab" type="button" data-target="c-work">work</button>
+        <button class="classic-tab" type="button" data-target="c-projects">projects</button>
+        <button class="classic-tab" type="button" data-target="c-contact">contact</button>
+      </div>
+    </nav>
+
+    <section class="classic-section classic-about" id="c-about">
+      <div class="classic-inner">
+        <p class="eyebrow">Cloud DevOps Engineer</p>
+        <h1 class="classic-name">Sheroz Shakir</h1>
+        <p class="classic-tagline">CI/CD, Kubernetes and GitOps for production systems</p>
+        <p class="classic-bio">I build and run reliable delivery pipelines, Kubernetes platforms and GitOps workflows, and I write the backend services that ship through them. About 2 years of DevOps experience in a payments fintech, backed by a Python and Laravel development background.</p>
+        <div class="value-grid" id="value-grid"></div>
+        <div class="chips chips-rect" id="classic-chips"></div>
       </div>
     </section>
 
-    <!-- INTRO VIDEO -->
-    <section class="section section-alt" id="intro" aria-labelledby="intro-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Intro</p>
-          <h2 id="intro-title">A quick introduction</h2>
-          <p class="section-sub">Under a minute on what I do, key highlights and selected projects.</p>
-        </div>
-        <figure class="video-frame">
+    <section class="classic-section" id="c-intro">
+      <div class="classic-inner">
+        <h2 class="classic-h2">Intro video</h2>
+        <figure class="video-figure">
           <video controls preload="metadata" playsinline poster="assets/intro-poster.jpg" width="1920" height="1080">
             <source src="intro.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="intro.mp4">Download the intro video</a>.
@@ -146,227 +258,56 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Experience</p>
-          <h2 id="experience-title">Where I've worked</h2>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-date">Jan 2026 – Present</div>
-            <div class="timeline-card">
-              <h3>Cloud DevOps Engineer (Automation)</h3>
-              <p class="timeline-org">i2c Inc.</p>
-              <ul>
-                <li>Own the self-hosted TeamCity CI/CD platform; scaled it horizontally with a dedicated server and build agents for AI/agentic workloads.</li>
-                <li>Leading the move from hard-coded TeamCity pipelines to pipeline-as-code in Bitbucket with Trivy scanning and SBOMs; re-architected Java batch deployments to a multibranch model with promotion gating.</li>
-                <li>Run a central, Helm-managed Argo CD; onboarded AI services declaratively across QA, UAT and Production with per-team RBAC.</li>
-                <li>Upgraded the F5 NGINX Ingress Controller across Performance, UAT and Production clusters; driving rootless/non-root container hardening on RHEL 9.</li>
-                <li>Resolved Kubernetes incidents including Cilium conflicts with endpoint-security agents, lost MySQL/Redis persistent volumes and broken TLS chains.</li>
-                <li>Implemented TLS certificate management with Vault and External Secrets Operator, built ELK logging from scratch, and wrote Ansible provisioning playbooks.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-date">Feb 2025 – Jan 2026</div>
-            <div class="timeline-card">
-              <h3>Associate Cloud DevOps Engineer (SRE &amp; Release → Automation)</h3>
-              <p class="timeline-org">i2c Inc.</p>
-              <ul>
-                <li>Promoted from SRE &amp; Release to the Core DevOps/Platform team in Jun 2025, providing L3/L4 infrastructure support.</li>
-                <li>Built Kubernetes clusters and GitOps with Argo CD; designed and maintained 1000+ CI/CD pipelines with SonarQube, Nexus, Helm and Kustomize.</li>
-                <li>Integrated Prometheus and Grafana; monitored 300+ batch processes, 200+ applications and 100+ web services with Nagios, Xymon and Dynatrace.</li>
-                <li>L1/L2 incident response and RCA for 27+ scrum teams; automated RHEL operations with shell scripts.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-date">Dec 2024 – Feb 2025</div>
-            <div class="timeline-card">
-              <h3>Intern Laravel Developer</h3>
-              <p class="timeline-org">Invictus Hub</p>
-              <ul>
-                <li>Engineered a Jira-like task manager; optimised schemas for 50% more concurrent users.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-date">Jun 2023 – Aug 2023</div>
-            <div class="timeline-card">
-              <h3>Intern Backend Developer</h3>
-              <p class="timeline-org">Eamiq Logics</p>
-              <ul>
-                <li>Developed a RESTful backend using Flask, contributing to a 30% reduction in server response times.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
+    <section class="classic-section" id="c-work">
+      <div class="classic-inner">
+        <h2 class="classic-h2">Experience</h2>
+        <div class="classic-exp" id="classic-exp"></div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Skills</p>
-          <h2 id="skills-title">Tools and technologies</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-card"><h3>Cloud</h3><ul class="chips"><li>GCP</li><li>GKE</li><li>Compute Engine</li><li>Managed Instance Groups</li><li>Pub/Sub</li><li>Cloud Functions</li></ul></div>
-          <div class="skill-card"><h3>Containers &amp; Orchestration</h3><ul class="chips"><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>Helm</li><li>Kustomize</li><li>F5 NGINX Ingress</li><li>Cilium</li></ul></div>
-          <div class="skill-card"><h3>CI/CD &amp; GitOps</h3><ul class="chips"><li>TeamCity (Kotlin DSL)</li><li>Argo CD</li><li>Bitbucket</li><li>GitHub Actions</li><li>Git</li><li>SVN</li><li>SonarQube</li><li>Nexus</li></ul></div>
-          <div class="skill-card"><h3>IaC, Scripting &amp; Frameworks</h3><ul class="chips"><li>Terraform</li><li>Ansible</li><li>Python</li><li>Bash</li><li>FastAPI</li><li>Flask</li><li>Laravel</li><li>PHP</li></ul></div>
-          <div class="skill-card"><h3>Security</h3><ul class="chips"><li>Vault</li><li>External Secrets Operator</li><li>Sealed Secrets</li><li>TLS/SSL</li><li>Trivy</li><li>SBOM</li><li>JWT</li></ul></div>
-          <div class="skill-card"><h3>Monitoring</h3><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>ELK</li><li>Dynatrace</li><li>Nagios</li><li>Xymon</li></ul></div>
-          <div class="skill-card"><h3>Systems &amp; Databases</h3><ul class="chips"><li>RHEL 9/10</li><li>Linux</li><li>DNS</li><li>Load Balancing</li><li>Firewall Rules</li><li>MySQL</li><li>PostgreSQL</li></ul></div>
-          <div class="skill-card"><h3>Full Stack</h3><ul class="chips"><li>Laravel Breeze</li><li>Blade</li><li>Tailwind</li><li>SQLAlchemy</li><li>Pydantic</li><li>HTML/CSS</li><li>SQL</li><li>Postman</li></ul></div>
-        </div>
+    <section class="classic-section" id="c-projects">
+      <div class="classic-inner">
+        <h2 class="classic-h2">Projects</h2>
+        <div class="classic-projects" id="classic-projects"></div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Projects</p>
-          <h2 id="projects-title">Selected work</h2>
-          <p class="section-sub">DevOps, cloud and full stack projects. Where the code is public, the card links to its GitHub repository.</p>
-        </div>
-        <div class="projects-grid">
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">GitOps</span><a class="project-link" href="https://github.com/sheroz10/ArgoCd_helm_repo" rel="noopener" aria-label="Argo CD Dify Helm repository on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.8-2.3 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div>
-            <h3>Dify Helm Chart for Argo CD (QA)</h3>
-            <p>A pinned upstream Dify Helm chart (0.37.0) with locally owned QA values, rendered and deployed by Argo CD. GitHub Actions runs lint-and-render validation, and chart provenance (source tag, commit, checksums) is recorded.</p>
-            <ul class="chips chips-sm"><li>Argo CD</li><li>Helm</li><li>GitHub Actions</li><li>Kubernetes</li></ul>
+    <section class="classic-section" id="c-education">
+      <div class="classic-inner">
+        <h2 class="classic-h2">Education &amp; certification</h2>
+        <div class="classic-edu">
+          <article class="classic-card">
+            <p class="edu-title">Bachelor in Computer Science</p>
+            <p class="edu-org">Punjab University College of Information Technology (PUCIT)</p>
+            <p class="edu-meta">Sep 2021 – May 2025 · CGPA 3.37/4.00</p>
           </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Cloud IaC</span></div>
-            <h3>GCP Infrastructure with Terraform</h3>
-            <p>Provisioned a GKE cluster and managed instance groups entirely as code with Terraform, and built an event-driven flow with Pub/Sub triggering Cloud Functions.</p>
-            <ul class="chips chips-sm"><li>Terraform</li><li>GKE</li><li>Compute Engine</li><li>Pub/Sub</li><li>Cloud Functions</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Automation</span></div>
-            <h3>JDK/JRE &amp; Apache Tomcat Upgrade Automation</h3>
-            <p>Built a TeamCity pipeline that upgrades JDK, JRE and Apache Tomcat server by server with zero downtime on Production. Each run logs versions and status to a database, surfaced in a portal I built for a fleet-wide view.</p>
-            <ul class="chips chips-sm"><li>TeamCity</li><li>Shell</li><li>Database</li><li>Web Portal</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Desktop App</span><a class="project-link" href="https://github.com/sheroz10/DukaanOS-releases" rel="noopener" aria-label="DukaanOS releases on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.8-2.3 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div>
-            <h3>DukaanOS</h3>
-            <p>A point of sale for small shops that works without an internet connection. This repository publishes the Windows installers (Windows 10 or 11), and the app can update itself from its Owner screen.</p>
-            <ul class="chips chips-sm"><li>Point of Sale</li><li>Offline-first</li><li>Windows</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Backend</span></div>
-            <h3>ConnectSphere: Social Media Clone</h3>
-            <p>Designed and deployed a Dockerized FastAPI backend with a CI/CD pipeline, integrated PostgreSQL with indexing and query optimisation, and automated testing.</p>
-            <ul class="chips chips-sm"><li>FastAPI</li><li>Docker</li><li>CI/CD</li><li>PostgreSQL</li></ul>
-            <a class="project-repo" href="https://github.com/sheroz10/ConnectSphere" rel="noopener">View on GitHub →</a>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Final Year Project · AI</span></div>
-            <h3>FCIT Connect: E-Repository with Chatbot</h3>
-            <p>Led the design and implementation of a secure JWT authentication system and integrated an AI-powered chatbot using RAG with LangChain and the Pinecone vector database. Built the UI with ShadCN.</p>
-            <ul class="chips chips-sm"><li>JWT</li><li>RAG</li><li>LangChain</li><li>Pinecone</li><li>ShadCN</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Full Stack</span><a class="project-link" href="https://github.com/sheroz10/WorkManager" rel="noopener" aria-label="WorkManager on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.8-2.3 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div>
-            <h3>WorkManager: Smart Task Manager</h3>
-            <p>A Laravel 11 productivity app with Breeze authentication and Blade views. Users create, edit, categorise and complete assignments with deadlines, and filter them by category or search.</p>
-            <ul class="chips chips-sm"><li>Laravel 11</li><li>Breeze</li><li>Blade</li><li>MySQL / SQLite</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">REST API</span><a class="project-link" href="https://github.com/sheroz10/sheroz-innovaxel-shakir" rel="noopener" aria-label="URL Shortening Service on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.8-2.3 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div>
-            <h3>URL Shortening Service</h3>
-            <p>A Laravel RESTful API with MySQL that shortens URLs and lets clients retrieve, update and delete short links and view access statistics.</p>
-            <ul class="chips chips-sm"><li>Laravel</li><li>MySQL</li><li>REST API</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">Full Stack</span><a class="project-link" href="https://github.com/sheroz10/PixelPosition" rel="noopener" aria-label="PixelPosition on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.8-2.3 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a></div>
-            <h3>PixelPosition: Job Portal</h3>
-            <p>A job portal website built with the Laravel framework.</p>
-            <ul class="chips chips-sm"><li>Laravel</li><li>PHP</li></ul>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top"><span class="project-kind">REST API</span></div>
-            <h3>TaskCascade: Task Management API</h3>
-            <p>A RESTful API in Laravel and MySQL for dynamic task management, with a task assignment and tracking system for team collaboration.</p>
-            <ul class="chips chips-sm"><li>Laravel</li><li>MySQL</li><li>Postman</li></ul>
-          </article>
-        </div>
-        <p class="projects-more">More repositories: <a href="https://github.com/sheroz10?tab=repositories" rel="noopener">github.com/sheroz10</a></p>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="section section-alt" id="education" aria-labelledby="education-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Education &amp; Certification</p>
-          <h2 id="education-title">Academic background</h2>
-        </div>
-        <div class="edu-grid">
-          <article class="edu-card">
-            <div class="edu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 3 1 8l11 5 9-4.1V15h2V8L12 3Zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7-6-2.7Z"/></svg></div>
-            <div>
-              <h3>Bachelor in Computer Science</h3>
-              <p class="edu-org">Punjab University College of Information Technology (PUCIT)</p>
-              <p class="edu-meta">Sep 2021 – May 2025 · CGPA 3.37/4.00</p>
-            </div>
-          </article>
-          <article class="edu-card">
-            <div class="edu-icon edu-icon-cert" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2a6 6 0 0 1 3.5 10.9L17 22l-5-2.5L7 22l1.5-9.1A6 6 0 0 1 12 2Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-1.1 5.6-1.6-1.6 1-1 1 .9 2.2-2.2 1 1-3.1 2.9Z"/></svg></div>
-            <div>
-              <h3>Google Cloud Certified</h3>
-              <p class="edu-org">Associate Cloud Engineer</p>
-              <p class="edu-meta">Google Cloud</p>
-            </div>
+          <article class="classic-card">
+            <p class="edu-title">Google Cloud Certified</p>
+            <p class="edu-org">Associate Cloud Engineer</p>
+            <p class="edu-meta">Google Cloud</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card">
-          <p class="eyebrow eyebrow-light">Contact</p>
-          <h2 id="contact-title">Have a project in mind?</h2>
-          <p class="contact-lead">I'm available for remote freelance work in DevOps, cloud infrastructure and full stack development. Send me a short note about your project and I'll get back to you.</p>
-          <div class="contact-actions">
-            <a class="btn btn-light" href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a>
-            <a class="btn btn-outline-light" href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download CV (PDF)</a>
-          </div>
-          <ul class="contact-links">
-            <li><a href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://github.com/sheroz10" rel="noopener">GitHub</a></li>
-            <li>Based in South Asia · Remote</li>
-          </ul>
+    <section class="classic-section classic-contact" id="c-contact">
+      <div class="classic-inner">
+        <h2 class="classic-h2">Contact</h2>
+        <div class="contact-grid">
+          <div><p class="contact-label">Email</p><a href="mailto:sherozshakir786@gmail.com">sherozshakir786@gmail.com</a></div>
+          <div><p class="contact-label">GitHub</p><a href="https://github.com/sheroz10" rel="noopener">github.com/sheroz10</a></div>
+          <div><p class="contact-label">LinkedIn</p><a href="https://linkedin.com/in/sheroz-shakir003" rel="noopener">linkedin.com/in/sheroz-shakir003</a></div>
+          <div><p class="contact-label">CV</p><a href="Sheroz_Shakir_DevOps_Resume.pdf" download>Download PDF</a></div>
+          <div><p class="contact-label">Location</p><span class="contact-plain">Based in South Asia · Remote</span></div>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Sheroz Shakir · Full Stack &amp; DevOps Engineer</p>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
 
+  <noscript><style>.view{display:none!important}.view-detail{display:block!important}</style></noscript>
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
